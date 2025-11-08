@@ -1,9 +1,6 @@
-import Image from 'next/image';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import Link from 'next/link';
+// src/components/sections/blog.tsx
 import placeholderImages from '@/lib/placeholder-images.json';
-import { ArrowRight } from 'lucide-react';
+import BlogPostCard from '@/components/ui/blog-post-card';
 
 const blogPosts = [
   {
@@ -32,6 +29,9 @@ const blogPosts = [
   },
 ];
 
+/**
+ * Renders the blog section, showcasing a list of recent blog posts.
+ */
 export default function BlogSection() {
   const postImages = new Map(placeholderImages.placeholderImages.filter(p => p.id.startsWith("blog-")).map(p => [p.id, p]));
 
@@ -43,42 +43,9 @@ export default function BlogSection() {
           <p className="mt-2 text-lg text-muted-foreground">Thoughts on web development, technology, and life.</p>
         </div>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {blogPosts.map((post) => {
-            const image = postImages.get(post.id);
-            return (
-              <Link href={post.slug} key={post.title} className="group block">
-                <Card className="overflow-hidden shadow-lg h-full flex flex-col transition-transform duration-300 group-hover:scale-105 group-hover:shadow-xl">
-                  {image && (
-                    <div className="overflow-hidden">
-                      <Image
-                        src={image.imageUrl}
-                        alt={post.title}
-                        width={600}
-                        height={400}
-                        data-ai-hint={image.imageHint}
-                        className="w-full h-48 object-cover"
-                      />
-                    </div>
-                  )}
-                  <div className="p-6 flex flex-col flex-grow">
-                    <CardHeader className="p-0 mb-4">
-                      <Badge variant="outline" className="w-fit mb-2">{post.category}</Badge>
-                      <CardTitle className="group-hover:text-primary transition-colors">{post.title}</CardTitle>
-                      <CardDescription>{post.date}</CardDescription>
-                    </CardHeader>
-                    <CardContent className="p-0 flex-grow">
-                      <p className="text-muted-foreground line-clamp-3">{post.description}</p>
-                    </CardContent>
-                    <CardFooter className="p-0 pt-4">
-                      <div className="flex items-center text-primary font-semibold">
-                        Read More
-                        <ArrowRight className="ml-2 h-4 w-4 transform transition-transform group-hover:translate-x-1" />
-                      </div>
-                    </CardFooter>
-                  </div>
-                </Card>
-              </Link>
-          )})}
+          {blogPosts.map((post) => (
+            <BlogPostCard key={post.id} post={post} image={postImages.get(post.id)} />
+          ))}
         </div>
       </div>
     </section>

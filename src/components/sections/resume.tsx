@@ -1,7 +1,9 @@
+// src/components/sections/resume.tsx
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Briefcase, GraduationCap } from 'lucide-react';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Accordion } from '@/components/ui/accordion';
+import ExperienceItem from '@/components/ui/experience-item';
+import EducationItem from '@/components/ui/education-item';
 
 const experiences = [
   {
@@ -45,6 +47,9 @@ const education = [
   }
 ];
 
+/**
+ * Renders the resume section, including work experience and education in a tabbed interface.
+ */
 export default function ResumeSection() {
   return (
     <section id="resume" className="py-20 md:py-32">
@@ -65,43 +70,14 @@ export default function ResumeSection() {
           <TabsContent value="experience" className="mt-8">
             <Accordion type="single" collapsible className="w-full space-y-4">
               {experiences.map((exp, index) => (
-                <AccordionItem key={index} value={`item-${index}`} className="border rounded-lg bg-card">
-                  <AccordionTrigger className="p-6 hover:no-underline">
-                    <div className="flex justify-between w-full items-center">
-                      <div className="text-left">
-                        <h3 className="font-semibold text-lg">{exp.role}</h3>
-                        <p className="text-sm text-muted-foreground">{exp.company}</p>
-                      </div>
-                      <p className="text-sm text-muted-foreground self-start pt-1 hidden sm:block">{exp.period}</p>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent className="px-6">
-                    <p className="mb-4">{exp.description}</p>
-                    <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
-                      {exp.responsibilities.map((resp, i) => <li key={i}>{resp}</li>)}
-                    </ul>
-                  </AccordionContent>
-                </AccordionItem>
+                <ExperienceItem key={index} experience={exp} value={`item-${index}`} />
               ))}
             </Accordion>
           </TabsContent>
           <TabsContent value="education" className="mt-8">
             <div className="space-y-6">
               {education.map((edu, index) => (
-                <Card key={index} className="shadow-sm">
-                  <CardHeader>
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <CardTitle>{edu.degree}</CardTitle>
-                        <CardDescription className="pt-1">{edu.institution}</CardDescription>
-                      </div>
-                      <p className="text-sm text-muted-foreground pt-1">{edu.period}</p>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p>{edu.description}</p>
-                  </CardContent>
-                </Card>
+                <EducationItem key={index} education={edu} />
               ))}
             </div>
           </TabsContent>

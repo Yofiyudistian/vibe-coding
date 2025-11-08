@@ -1,3 +1,4 @@
+// src/components/sections/contact.tsx
 "use client";
 
 import { useFormState, useFormStatus } from "react-dom";
@@ -10,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Send, Mail, Phone, MapPin } from 'lucide-react';
+import ContactInfo from '@/components/ui/contact-info';
 
 const initialState = {
   message: "",
@@ -26,6 +28,9 @@ function SubmitButton() {
   );
 }
 
+/**
+ * Renders the contact section, including a contact form and contact information.
+ */
 export default function ContactSection() {
   const [state, formAction] = useFormState(submitContactForm, initialState);
   const { toast } = useToast();
@@ -59,18 +64,9 @@ export default function ContactSection() {
               Have a project in mind or just want to say hello? Fill out the form, and I'll get back to you as soon as possible.
             </p>
             <div className="mt-8 space-y-4">
-               <div className="flex items-center gap-4">
-                  <MapPin className="h-6 w-6 text-primary" />
-                  <p className="text-muted-foreground">San Francisco, CA</p>
-               </div>
-               <div className="flex items-center gap-4">
-                   <Phone className="h-6 w-6 text-primary" />
-                   <p className="text-muted-foreground">(123) 456-7890</p>
-               </div>
-               <div className="flex items-center gap-4">
-                  <Mail className="h-6 w-6 text-primary" />
-                   <p className="text-muted-foreground">hello@alexdoe.com</p>
-               </div>
+              <ContactInfo Icon={MapPin} text="San Francisco, CA" />
+              <ContactInfo Icon={Phone} text="(123) 456-7890" />
+              <ContactInfo Icon={Mail} text="hello@alexdoe.com" />
             </div>
           </div>
           <Card className="w-full max-w-lg mx-auto shadow-lg">
