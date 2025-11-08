@@ -1,13 +1,18 @@
+// src/components/sections/hero.tsx
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Github, Linkedin, Twitter, Download } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import placeholderImages from '@/lib/placeholder-images.json';
+import SocialLink from '@/components/ui/social-link';
 
 const skills = [
   'React', 'Next.js', 'TypeScript', 'Node.js', 'Tailwind CSS', 'Firebase', 'GraphQL', 'Docker'
 ];
 
+/**
+ * Renders the hero section of the portfolio, including a profile image, social links, and skills.
+ */
 export default function HeroSection() {
   const heroImage = placeholderImages.placeholderImages.find(p => p.id === "hero-image");
 
@@ -41,15 +46,9 @@ export default function HeroSection() {
               </Button>
             </div>
             <div className="mt-8 flex items-center justify-center gap-4 md:justify-start">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground transition-colors hover:text-primary">
-                <Github className="h-6 w-6" />
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground transition-colors hover:text-primary">
-                <Linkedin className="h-6 w-6" />
-              </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground transition-colors hover:text-primary">
-                <Twitter className="h-6 w-6" />
-              </a>
+              <SocialLink href="https://github.com" Icon={Github} />
+              <SocialLink href="https://linkedin.com" Icon={Linkedin} />
+              <SocialLink href="https://twitter.com" Icon={Twitter} />
             </div>
           </div>
           <div className="order-1 flex justify-center md:order-2">
